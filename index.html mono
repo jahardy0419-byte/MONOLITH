@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONOLITH Conversion Sprints</title>
+  <meta name="claude:search" content="Dark-mode landing page for MONOLITH, a conversion optimization and UX implementation studio selling a flat-fee 72-hour sprint. Visitors read the offer, compare old-style audits with the sprint, flip a before-and-after phone mockup, see pricing, and book a 15-minute call. Styled like a modern SaaS marketing site with crisp white type, thin borders and emerald highlights." />
+  <meta name="description" content="Monolith audits your mobile funnel, rewrites the bottlenecks, and deploys live conversion fixes directly onto your site in 72 hours. Flat $1,800." />
+  <meta name="theme-color" content="#09090B" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'] },
+          colors: {
+            ink: '#09090B',
+            card: '#18181B',
+            line: '#27272A',
+            snow: '#FAFAFA',
+            mute: '#A1A1AA',
+            dim: '#71717A',
+            accent: '#10B981'
+          },
+          letterSpacing: { tightest: '-0.045em' }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /*
+      VOICE: architectural, authoritative, zero fluff (Linear / Stripe / Vercel).
+      IDEA: a single solid block, one sprint replaces four vendors.
+      PICTURE: a live phone mockup that flips from leaky to upgraded.
+      COLOUR and TYPE: #09090B ground, #18181B cards, #FAFAFA type, white CTAs, emerald as the single signal. Inter, tight tracking.
+      LAYOUT: mobile-first single column, two columns from md up, sticky nav plus a mobile bottom CTA.
+    */
+    html { scroll-padding-top: 80px; background: #09090B; }
+    body { background: #09090B; color: #FAFAFA; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    *, *::before, *::after { min-width: 0; }
+    .hairline { border: 1px solid #27272A; }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(39,39,42,.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(39,39,42,.55) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+              mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    }
+    .glow { background: radial-gradient(600px 300px at 50% 0%, rgba(16,185,129,.12), transparent 70%); }
+    .headline { letter-spacing: -0.045em; line-height: 1.02; text-wrap: balance; }
+    .balance { text-wrap: balance; }
+    :focus-visible { outline: 2px solid #10B981; outline-offset: 3px; border-radius: 10px; }
+
+    /* Phone mockup */
+    .phone { width: 300px; height: 612px; border-radius: 48px; padding: 12px; background: #18181B; border: 1px solid #3F3F46;
+      box-shadow: 0 0 0 1px #09090B inset, 0 40px 80px -20px rgba(0,0,0,.8), 0 0 120px -30px rgba(16,185,129,.18); }
+    .screen { position: relative; width: 100%; height: 100%; border-radius: 37px; overflow: hidden; background: #fff; color: #111; }
+    .notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 96px; height: 26px; border-radius: 20px; background: #09090B; z-index: 30; }
+    .state { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; transition: opacity .35s ease, transform .35s ease; }
+    .state::-webkit-scrollbar { display: none; }
+    .state[aria-hidden="true"] { opacity: 0; transform: scale(.985); pointer-events: none; }
+    .fold { position: absolute; left: 0; right: 0; top: 100%; }
+    .fold-line { position: absolute; left: 0; right: 0; border-top: 1.5px dashed #EF4444; }
+
+    /* Toggle */
+    .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+    .seg-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 10px; background: #FAFAFA; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+    .seg[data-state="after"] .seg-thumb { transform: translateX(100%); }
+    .seg button { position: relative; z-index: 1; transition: color .25s ease; }
+    .seg button[aria-pressed="true"] { color: #09090B; }
+
+    .callout { transition: border-color .3s ease, opacity .3s ease; }
+    [data-show="before"] .callout { opacity: .45; }
+    [data-show="after"] .callout { border-color: rgba(16,185,129,.45); }
+
+    #mobileBar { transition: transform .3s ease, opacity .3s ease; }
+    #mobileBar.hide { transform: translateY(120%); opacity: 0; pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+
+<body class="font-sans">
+
+  <!-- ============ 1. NAVBAR ============ -->
+  <header class="sticky top-0 z-50 border-b border-line bg-ink/80 backdrop-blur-xl" style="padding-top: env(safe-area-inset-top);">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8" aria-label="Primary">
+      <a href="#top" class="flex items-center gap-2.5" aria-label="MONOLITH home">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <rect x="6" y="1" width="10" height="20" rx="1.5" fill="#FAFAFA"/>
+          <rect x="6" y="1" width="3" height="20" rx="1" fill="#10B981"/>
+        </svg>
+        <span class="text-[15px] font-extrabold tracking-[0.14em]">MONOLITH</span>
+      </a>
+      <a href="#book" class="inline-flex h-10 items-center rounded-lg bg-snow px-4 text-[13px] font-semibold text-ink transition hover:bg-white/85 sm:h-11 sm:px-5 sm:text-sm">
+        <span class="sm:hidden">Book 15-Min Call</span>
+        <span class="hidden sm:inline">Book 15-Min Walkthrough</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ 2. HERO ============ -->
+    <section class="relative overflow-hidden">
+      <div class="grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-4xl px-5 pb-20 pt-16 text-center sm:px-8 sm:pb-28 sm:pt-24">
+        <div class="inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-card/80 px-3.5 py-1.5 text-[10.5px] font-semibold tracking-[0.08em] text-mute sm:text-xs">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+          <span>72-HOUR CONVERSION SPRINTS • AUDIT + COPY + LIVE CODE</span>
+        </div>
+
+        <h1 class="headline mx-auto mt-7 max-w-3xl text-[2.6rem] font-extrabold sm:text-6xl md:text-7xl">
+          Skip the extra steps. Get it all done in one.
+        </h1>
+
+        <p class="balance mx-auto mt-6 max-w-2xl text-base leading-relaxed text-mute sm:text-lg">
+          Most UX audits hand you a PDF of homework and leave you to hire a developer. Monolith audits your mobile funnel, rewrites the bottlenecks, and deploys live conversion fixes directly onto your site in 72 hours.
+        </p>
+
+        <div class="mt-9 flex flex-col items-center gap-4">
+          <a href="#book" id="heroCta" class="inline-flex h-14 w-full max-w-xs items-center justify-center gap-2 rounded-xl bg-snow px-7 text-base font-semibold text-ink shadow-[0_0_0_1px_rgba(255,255,255,.1),0_10px_40px_-10px_rgba(250,250,250,.35)] transition hover:bg-white/85 sm:w-auto sm:max-w-none">
+            Book a 15-Min Walkthrough
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="balance text-[13px] text-dim sm:text-sm">
+            Flat $1,800 • Zero retainers • Works with Shopify, Webflow, WordPress &amp; custom sites
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. PROBLEM / CONTRAST ============ -->
+    <section class="border-t border-line" aria-labelledby="why">
+      <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <p class="text-sm font-semibold text-accent">The problem</p>
+        <h2 id="why" class="headline mt-3 text-3xl font-bold sm:text-5xl">Why Traditional Audits Fail</h2>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-2">
+          <!-- Old way -->
+          <article class="rounded-2xl border border-line bg-card/50 p-7 opacity-70 sm:p-9">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-semibold text-mute">The Old Way</h3>
+              <span class="rounded-full border border-line px-2.5 py-1 text-xs text-dim">4 vendors · 6+ weeks</span>
+            </div>
+            <ol class="mt-7 space-y-4 text-[15px] leading-relaxed text-dim">
+              <li class="flex gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border border-line text-xs font-semibold">1</span><span>Pay a strategist for a PDF audit</span></li>
+              <li class="flex gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border border-line text-xs font-semibold">2</span><span>Hire a copywriter to rewrite it</span></li>
+              <li class="flex gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border border-line text-xs font-semibold">3</span><span>Hire a developer and wait 6 weeks</span></li>
+              <li class="flex gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border border-line text-xs font-semibold">4</span><span>Spend $5,000+ before a single pixel changes.</span></li>
+            </ol>
+          </article>
+
+          <!-- Monolith way -->
+          <article class="relative rounded-2xl border border-accent/60 bg-card p-7 shadow-[0_0_60px_-20px_rgba(16,185,129,.35)] sm:p-9">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-semibold text-snow">The Monolith Way</h3>
+              <span class="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">1 sprint · 72 hours</span>
+            </div>
+            <p class="mt-7 text-lg leading-relaxed text-snow sm:text-xl">
+              One flat sprint. We identify your top mobile revenue leaks, rewrite your high-impact copy, and deploy conflict-free code directly onto your live site in 72 hours.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-2 text-xs text-mute">
+              <span class="rounded-md border border-line px-2.5 py-1.5">Audit</span>
+              <span class="rounded-md border border-line px-2.5 py-1.5">Copy</span>
+              <span class="rounded-md border border-line px-2.5 py-1.5">Live code</span>
+              <span class="rounded-md border border-line px-2.5 py-1.5">QA</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. BEFORE & AFTER SHOWCASE ============ -->
+    <section class="border-t border-line bg-[#0C0C0E]" aria-labelledby="showcase">
+      <div id="showcaseWrap" data-show="before" class="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_auto] lg:gap-20">
+
+        <div>
+          <p class="text-sm font-semibold text-accent">See the difference</p>
+          <h2 id="showcase" class="headline mt-3 text-3xl font-bold sm:text-5xl">Same product. Same traffic. A page that actually sells.</h2>
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-mute">Flip the switch to see what a typical sprint changes on a mobile product page.</p>
+
+          <!-- Toggle -->
+          <div id="seg" class="seg mt-8 max-w-md rounded-xl border border-line bg-card p-1" data-state="before" role="group" aria-label="Compare before and after">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button type="button" data-target="before" aria-pressed="true" class="min-h-[44px] rounded-[10px] px-3 text-[13px] font-semibold text-mute sm:text-sm">Before: Leaky Mobile Page</button>
+            <button type="button" data-target="after" aria-pressed="false" class="min-h-[44px] rounded-[10px] px-3 text-[13px] font-semibold text-mute sm:text-sm">After: Monolith Upgrade</button>
+          </div>
+
+          <!-- Callouts -->
+          <ul class="mt-8 grid gap-3">
+            <li class="callout flex gap-4 rounded-xl border border-line bg-card p-4">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 5h12M3 9h8M3 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <p class="text-[15px] font-semibold">Benefit-first headline</p>
+                <p class="mt-1 text-sm leading-relaxed text-mute">Replaces a vague slogan with what the buyer gets, so visitors understand the offer in the first three seconds instead of bouncing.</p>
+              </div>
+            </li>
+            <li class="callout flex gap-4 rounded-xl border border-line bg-card p-4">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L1.8 6.8l5-.7L9 1.5z"/></svg>
+              </span>
+              <div>
+                <p class="text-[15px] font-semibold">Social proof above the fold</p>
+                <p class="mt-1 text-sm leading-relaxed text-mute">Moves the star rating from the footer to beside the headline, answering "can I trust this?" before the first scroll.</p>
+              </div>
+            </li>
+            <li class="callout flex gap-4 rounded-xl border border-line bg-card p-4">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="11" width="14" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M9 2v6m-3-3 3 3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <p class="text-[15px] font-semibold">CTA always in thumb reach</p>
+                <p class="mt-1 text-sm leading-relaxed text-mute">A high-contrast button in the first screen plus a sticky bottom bar means buyers never have to hunt for "Add to cart".</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Phone -->
+        <div class="flex flex-col items-center">
+          <div class="phone" role="img" aria-live="polite" id="phoneLabel" aria-label="Phone preview: before state, leaky mobile page">
+            <div class="screen">
+              <div class="notch" aria-hidden="true"></div>
+
+              <!-- BEFORE -->
+              <div class="state" id="state-before" aria-hidden="false">
+                <div class="flex items-center justify-between px-5 pb-3 pt-12 text-[11px]">
+                  <span class="text-lg leading-none">☰</span>
+                  <span class="font-serif text-[15px] italic tracking-wide">northfield</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 5h10l-.8 9H3.8L3 5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5.8 5V4a2.2 2.2 0 0 1 4.4 0v1" stroke="currentColor" stroke-width="1.3"/></svg>
+                </div>
+                <div class="mx-0 h-[230px] bg-gradient-to-br from-stone-300 via-stone-200 to-amber-100"></div>
+                <div class="px-5 py-6 text-center">
+                  <p class="font-serif text-[22px] italic leading-tight text-stone-700">Elevate your everyday ritual.</p>
+                  <p class="mt-3 text-[12px] leading-relaxed text-stone-500">Born from a love of slow mornings and the people who make them. We believe in craft, in community, and in the quiet moments between.</p>
+                </div>
+                <div class="px-5 pb-4 text-center text-[11px] uppercase tracking-[0.2em] text-stone-400">Our story ↓</div>
+                <div class="relative">
+                  <div class="fold-line" style="top:-6px"></div>
+                </div>
+                <div class="px-5 pb-6 pt-6">
+                  <div class="h-28 rounded bg-stone-100"></div>
+                  <button type="button" tabindex="-1" class="mt-5 w-full rounded border border-stone-300 py-3 text-[11px] uppercase tracking-[0.2em] text-stone-500">Discover more</button>
+                </div>
+                <div class="border-t border-stone-200 px-5 py-6">
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-stone-400">Reviews</p>
+                  <p class="mt-2 text-[12px] text-stone-500">★★★★★ "Best cold brew I've had at home."</p>
+                </div>
+              </div>
+
+              <!-- AFTER -->
+              <div class="state" id="state-after" aria-hidden="true">
+                <div class="flex items-center justify-between px-5 pb-3 pt-12 text-[11px]">
+                  <span class="text-lg leading-none">☰</span>
+                  <span class="text-[14px] font-extrabold tracking-tight">Northfield</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 5h10l-.8 9H3.8L3 5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5.8 5V4a2.2 2.2 0 0 1 4.4 0v1" stroke="currentColor" stroke-width="1.3"/></svg>
+                </div>
+                <div class="px-5">
+                  <div class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200">
+                    <span class="text-amber-500">★★★★★</span> 4.9 · 2,140 reviews
+                  </div>
+                  <p class="mt-3 text-[25px] font-extrabold leading-[1.05] tracking-tight text-zinc-900">Café-strength cold brew in 30 seconds. No machine.</p>
+                  <p class="mt-2 text-[12.5px] leading-snug text-zinc-600">Just pour over ice. 16 smooth servings per bottle, low-acid, never bitter.</p>
+                </div>
+                <div class="mx-5 mt-4 h-[120px] rounded-xl bg-gradient-to-br from-stone-300 via-stone-200 to-amber-100"></div>
+                <div class="px-5 pt-4">
+                  <button type="button" tabindex="-1" class="w-full rounded-xl bg-zinc-900 py-3.5 text-[13px] font-bold text-white">Shop Cold Brew · $34</button>
+                  <p class="mt-2 text-center text-[10.5px] text-zinc-500">Free shipping over $40 · 30-day guarantee</p>
+                </div>
+                <div class="px-5 pb-24 pt-5">
+                  <p class="text-[12px] text-zinc-600">"Tastes like my café order for a third of the price." — Verified buyer</p>
+                </div>
+                <!-- sticky bar -->
+                <div class="sticky bottom-0 left-0 right-0 flex items-center justify-between gap-2 border-t border-zinc-200 bg-white/95 px-4 py-3 backdrop-blur">
+                  <div class="leading-tight">
+                    <p class="text-[11px] font-bold text-zinc-900">Cold Brew Concentrate</p>
+                    <p class="text-[10px] text-zinc-500">$34 · Ships today</p>
+                  </div>
+                  <span class="rounded-lg bg-emerald-600 px-3.5 py-2 text-[11.5px] font-bold text-white">Add to cart</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <p id="phoneCaption" class="mt-5 text-center text-xs text-dim">Red dashed line = the fold. The buy button sits below it.</p>
+          <p class="mt-1 text-center text-[11px] text-dim/70">Illustrative example brand.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 5. SPRINT STEPS + PRICING ============ -->
+    <section class="border-t border-line" aria-labelledby="sprint">
+      <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <p class="text-sm font-semibold text-accent">How it works</p>
+        <h2 id="sprint" class="headline mt-3 text-3xl font-bold sm:text-5xl">The 72-Hour Sprint</h2>
+
+        <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_420px] lg:gap-14">
+
+          <!-- Steps -->
+          <ol class="relative space-y-4">
+            <li class="rounded-2xl border border-line bg-card p-6 sm:p-7">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span class="rounded-md bg-snow px-2 py-1 text-ink">Step 01</span>
+                <span class="rounded-md border border-line px-2 py-1 text-mute">Day 1</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold sm:text-xl">Mobile Funnel &amp; Competitor Audit</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-mute">Side-by-side breakdown of your top 3 revenue leaks.</p>
+            </li>
+            <li class="rounded-2xl border border-line bg-card p-6 sm:p-7">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span class="rounded-md bg-snow px-2 py-1 text-ink">Step 02</span>
+                <span class="rounded-md border border-line px-2 py-1 text-mute">Day 2</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold sm:text-xl">Conversion Copy &amp; Conflict-Free Build</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-mute">Rewritten headlines, social proof placement, and custom HTML/CSS/Liquid blocks built to match your brand.</p>
+            </li>
+            <li class="rounded-2xl border border-line bg-card p-6 sm:p-7">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span class="rounded-md bg-snow px-2 py-1 text-ink">Step 03</span>
+                <span class="rounded-md border border-line px-2 py-1 text-mute">Day 3</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold sm:text-xl">Live Deployment &amp; Mobile QA</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-mute">Installed on a duplicate theme/page, tested across devices, and published live.</p>
+            </li>
+          </ol>
+
+          <!-- Pricing -->
+          <aside id="pricing" class="relative self-start rounded-2xl border border-accent/60 bg-card p-7 shadow-[0_0_80px_-25px_rgba(16,185,129,.4)] sm:p-9 lg:sticky lg:top-24">
+            <p class="text-sm font-semibold text-mute">The Monolith Conversion Sprint</p>
+            <div class="mt-3 flex items-end gap-2">
+              <span class="text-5xl font-extrabold tracking-tight sm:text-6xl">$1,800</span>
+              <span class="pb-2 text-sm font-medium text-mute">flat</span>
+            </div>
+            <p class="mt-2 text-sm text-dim">One payment. No retainer. No hourly billing.</p>
+
+            <ul class="mt-7 space-y-3.5 border-t border-line pt-7 text-[15px]">
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#10B981" fill-opacity=".15"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Full Mobile &amp; Desktop UX Audit</li>
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#10B981" fill-opacity=".15"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Homepage Hero + Core Offer Page Overhaul</li>
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#10B981" fill-opacity=".15"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Up to 3 Custom Conversion Blocks <span class="text-mute">(Sticky Mobile Bar, Proof Strip, Objection FAQ)</span></span></li>
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#10B981" fill-opacity=".15"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>72-Hour Turnaround</li>
+              <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#10B981" fill-opacity=".15"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>100% Done-For-You Deployment</li>
+            </ul>
+
+            <a href="#book" class="mt-8 flex h-14 w-full items-center justify-center rounded-xl bg-snow text-base font-semibold text-ink transition hover:bg-white/85">Claim a Sprint Slot</a>
+            <p class="mt-3 text-center text-xs text-dim">Works with Shopify, Webflow, WordPress &amp; custom sites</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. BOOKING ============ -->
+    <section id="book" class="relative border-t border-line" aria-labelledby="bookTitle">
+      <div class="glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-3xl px-5 py-20 text-center sm:px-8 sm:py-28">
+        <h2 id="bookTitle" class="headline text-4xl font-extrabold sm:text-6xl">Ready to plug the leaks?</h2>
+        <p class="balance mx-auto mt-5 max-w-xl text-base leading-relaxed text-mute sm:text-lg">
+          Grab 15 minutes below. If you already received a custom Loom audit, we’ll walk through your exact fixes and timeline.
+        </p>
+
+        <!-- Scheduler container -->
+        <div id="scheduler" class="mt-10 overflow-hidden rounded-2xl border border-line bg-card text-left">
+          <div class="flex items-center justify-between border-b border-line px-5 py-3.5">
+            <div class="flex items-center gap-2 text-sm font-semibold">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" stroke="#A1A1AA" stroke-width="1.4"/><path d="M1.5 6h13M5 1v3m6-3v3" stroke="#A1A1AA" stroke-width="1.4" stroke-linecap="round"/></svg>
+              15-Min Walkthrough
+            </div>
+            <span class="text-xs text-dim">Video call</span>
+          </div>
+
+          <div class="min-h-[420px] w-full">
+            <!-- PASTE CAL.COM / CALENDLY EMBED CODE HERE -->
+            <div class="flex min-h-[420px] flex-col items-center justify-center gap-4 px-6 py-12 text-center" id="schedulerFallback">
+              <div class="grid h-12 w-12 place-items-center rounded-xl border border-line bg-ink" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="4" width="18" height="16" rx="3" stroke="#FAFAFA" stroke-width="1.6"/><path d="M2 9h18M7 2v4m8-4v4" stroke="#FAFAFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="14.5" r="1.6" fill="#10B981"/></svg>
+              </div>
+              <p class="text-lg font-semibold">Pick a time that works for you</p>
+              <p class="max-w-sm text-sm leading-relaxed text-mute">Send a quick note with your site URL and we’ll reply with open slots within one business day.</p>
+              <a href="mailto:hello@monolith.studio?subject=15-Min%20Walkthrough" class="mt-2 inline-flex h-12 items-center justify-center rounded-xl bg-snow px-6 text-sm font-semibold text-ink transition hover:bg-white/85">Email to Book a Time</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-6 text-sm text-mute">
+          Prefer email? <a href="mailto:hello@monolith.studio" class="font-medium text-snow underline decoration-line underline-offset-4 hover:decoration-snow">hello@monolith.studio</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-line pb-28 md:pb-0">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-10 text-sm text-dim sm:flex-row sm:px-8">
+      <div class="flex items-center gap-2">
+        <svg width="14" height="14" viewBox="0 0 22 22" aria-hidden="true"><rect x="6" y="1" width="10" height="20" rx="1.5" fill="#71717A"/></svg>
+        <span>© 2026 MONOLITH. All rights reserved.</span>
+      </div>
+      <a href="mailto:hello@monolith.studio" class="hover:text-snow">hello@monolith.studio</a>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky CTA -->
+  <div id="mobileBar" class="hide fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/90 px-4 pt-3 backdrop-blur-xl md:hidden" style="padding-bottom: max(12px, env(safe-area-inset-bottom));">
+    <a href="#book" class="flex h-12 w-full items-center justify-center rounded-xl bg-snow text-[15px] font-semibold text-ink">Book a 15-Min Walkthrough · $1,800 Flat</a>
+  </div>
+
+  <script>
+  {
+    // Before / After toggle
+    const seg = document.getElementById('seg');
+    const wrap = document.getElementById('showcaseWrap');
+    const before = document.getElementById('state-before');
+    const after = document.getElementById('state-after');
+    const phone = document.getElementById('phoneLabel');
+    const caption = document.getElementById('phoneCaption');
+    const buttons = seg.querySelectorAll('button');
+
+    const setState = (s) => {
+      const isAfter = s === 'after';
+      seg.dataset.state = s;
+      wrap.dataset.show = s;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.target === s)));
+      before.setAttribute('aria-hidden', String(isAfter));
+      after.setAttribute('aria-hidden', String(!isAfter));
+      (isAfter ? after : before).scrollTop = 0;
+      phone.setAttribute('aria-label', isAfter
+        ? 'Phone preview: after state, Monolith upgrade with benefit headline, rating badge, primary button and sticky bar'
+        : 'Phone preview: before state, leaky mobile page with vague slogan and buy button below the fold');
+      caption.textContent = isAfter
+        ? 'Rating, headline and buy button all in the first screen, plus a sticky bar.'
+        : 'Red dashed line = the fold. The buy button sits below it.';
+    };
+
+    buttons.forEach(b => b.addEventListener('click', () => setState(b.dataset.target)));
+    seg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const next = e.key === 'ArrowRight' ? 'after' : 'before';
+        setState(next);
+        seg.querySelector(`[data-target="${next}"]`).focus();
+      }
+    });
+
+    // Mobile sticky CTA: show after hero CTA scrolls away, hide at booking section
+    const bar = document.getElementById('mobileBar');
+    const heroCta = document.getElementById('heroCta');
+    const book = document.getElementById('book');
+    let pastHero = false, atBook = false;
+    const sync = () => bar.classList.toggle('hide', !pastHero || atBook);
+    if ('IntersectionObserver' in window) {
+      const heroObs = new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); });
+      const bookObs = new IntersectionObserver(([e]) => { atBook = e.isIntersecting; sync(); }, { threshold: 0.05 });
+      heroObs.observe(heroCta);
+      bookObs.observe(book);
+    }
+  }
+  </script>
+</body>
+</html>
