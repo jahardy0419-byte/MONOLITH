@@ -481,16 +481,18 @@
             <span class="text-xs text-dim">Video call</span>
           </div>
 
-          <div class="min-h-[420px] w-full">
-            <!-- PASTE CAL.COM / CALENDLY EMBED CODE HERE -->
-            <div class="flex min-h-[420px] flex-col items-center justify-center gap-4 px-6 py-12 text-center" id="schedulerFallback">
-              <div class="grid h-12 w-12 place-items-center rounded-xl border border-line bg-ink" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="4" width="18" height="16" rx="3" stroke="#FAFAFA" stroke-width="1.6"/><path d="M2 9h18M7 2v4m8-4v4" stroke="#FAFAFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="14.5" r="1.6" fill="#10B981"/></svg>
-              </div>
-              <p class="text-lg font-semibold">Pick a time that works for you</p>
-              <p class="max-w-sm text-sm leading-relaxed text-mute">Send a quick note with your site URL and we’ll reply with open slots within one business day.</p>
-              <a href="mailto:hello@monolith.studio?subject=15-Min%20Walkthrough" class="mt-2 inline-flex h-12 items-center justify-center rounded-xl bg-snow px-6 text-sm font-semibold text-ink transition hover:bg-white/85">Email to Book a Time</a>
-            </div>
+          <div class="w-full">
+            <!-- Cal.com inline embed -->
+            <div id="cal-inline" style="width:100%;min-height:620px;overflow:auto"></div>
+            <script type="text/javascript">
+              (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+              Cal("init", "walkthrough", { origin: "https://cal.com" });
+              Cal.ns["walkthrough"]("inline", { elementOrSelector: "#cal-inline", calLink: "monolith-13aalu/15-minute-walkthrough", config: { layout: "month_view", theme: "dark" } });
+              Cal.ns["walkthrough"]("ui", { theme: "dark", hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { dark: { "cal-brand": "#9ccbff" } } });
+            </script>
+          </div>
+          <div class="border-t border-line px-5 py-3 text-center text-xs text-dim">
+            Calendar not loading? <a href="https://cal.com/monolith-13aalu/15-minute-walkthrough" target="_blank" rel="noopener" class="font-medium text-snow underline underline-offset-4">Open the booking page</a>
           </div>
         </div>
 
