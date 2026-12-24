@@ -89,6 +89,8 @@
     .notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 96px; height: 26px; border-radius: 20px; background: rgb(var(--ink)); z-index: 30; }
     .state { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; transition: opacity .35s ease, transform .35s ease; }
     .state::-webkit-scrollbar { display: none; }
+    .svc-row { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .svc-row::-webkit-scrollbar { display: none; }
     .state[aria-hidden="true"] { opacity: 0; transform: scale(.985); pointer-events: none; }
     .fold { position: absolute; left: 0; right: 0; top: 100%; }
     .fold-line { position: absolute; left: 0; right: 0; border-top: 1.5px dashed #EF4444; }
@@ -179,54 +181,58 @@
       <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <p class="text-sm font-semibold text-accent">What we do</p>
         <h2 id="services" class="headline mt-3 text-3xl font-bold sm:text-5xl">Everything Monolith handles for you</h2>
-        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <li class="rounded-2xl border border-line bg-card p-6">
+        <ul id="svcRow" class="svc-row -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3" aria-label="Services, swipe sideways to see all nine">
+          <li class="w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-card p-6 sm:w-auto">
             <h3 class="text-[17px] font-semibold text-snow">The Cornerstone</h3>
             <p class="mt-1 text-sm font-medium text-accent">Fixes what’s costing you leads, in 14 days.</p>
             <p class="mt-2 text-[15px] leading-relaxed text-mute">Free leak check first: we show you where you’re losing customers, at no cost. The $1,800 pays for the fix: we fix those leaks on your live site, all working within 14 days.</p>
             <span class="mt-3 inline-block rounded-full border border-line px-2.5 py-1 text-xs text-mute">Free check, then $1,800 for the fix</span>
           </li>
-          <li class="rounded-2xl border border-line bg-card p-6">
+          <li class="w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-card p-6 sm:w-auto">
             <h3 class="text-[17px] font-semibold text-snow">Website fixes and testing</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-mute">Phone and computer checks, monthly heatmap checks on Pro, and landing pages and user tests on The Monolith plan.</p>
             <span class="mt-3 inline-block rounded-full border border-line px-2.5 py-1 text-xs text-mute">Cornerstone, Pro, The Monolith</span>
           </li>
-          <li class="rounded-2xl border border-line bg-card p-6">
+          <li class="w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-card p-6 sm:w-auto">
             <h3 class="text-[17px] font-semibold text-snow">Missed-call text-back</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-mute">Every missed call gets a text back right away, so the lead doesn’t go to the next company.</p>
             <span class="mt-3 inline-block rounded-full border border-line px-2.5 py-1 text-xs text-mute">Every plan</span>
           </li>
-          <li class="rounded-2xl border border-line bg-card p-6">
+          <li class="w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-card p-6 sm:w-auto">
             <h3 class="text-[17px] font-semibold text-snow">Reviews and Google profile</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-mute">Automatic review requests after each sale or visit, plus Google Business Profile upkeep. The Monolith plan adds Map Pack management.</p>
             <span class="mt-3 inline-block rounded-full border border-line px-2.5 py-1 text-xs text-mute">Every plan</span>
           </li>
-          <li class="rounded-2xl border border-line bg-card p-6">
+          <li class="w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-card p-6 sm:w-auto">
             <h3 class="text-[17px] font-semibold text-snow">AI receptionist</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-mute">After-hours AI chat and voice that catch leads while you’re closed. The Monolith plan runs it 24/7 by phone, text and chat.</p>
             <span class="mt-3 inline-block rounded-full border border-line px-2.5 py-1 text-xs text-mute">Pro, The Monolith</span>
           </li>
-          <li class="rounded-2xl border border-line bg-card p-6">
+          <li class="w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-card p-6 sm:w-auto">
             <h3 class="text-[17px] font-semibold text-snow">AI marketing content</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-mute">AI-made social posts from photos of your work, emails to past customers, and a plain-words text with each quote.</p>
             <span class="mt-3 inline-block rounded-full border border-line px-2.5 py-1 text-xs text-mute">Pro, The Monolith</span>
           </li>
-          <li class="rounded-2xl border border-line bg-card p-6">
+          <li class="w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-card p-6 sm:w-auto">
             <h3 class="text-[17px] font-semibold text-snow">Follow-up, win-backs and referrals</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-mute">Follow-up messages for every new lead, plus win-back emails and referral asks on Pro and The Monolith.</p>
             <span class="mt-3 inline-block rounded-full border border-line px-2.5 py-1 text-xs text-mute">Every plan</span>
           </li>
-          <li class="rounded-2xl border border-line bg-card p-6">
+          <li class="w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-card p-6 sm:w-auto">
             <h3 class="text-[17px] font-semibold text-snow">Google Ads and city pages</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-mute">Google Ads management, retargeting ads, local SEO and city pages. Ad spend is billed separately.</p>
             <span class="mt-3 inline-block rounded-full border border-line px-2.5 py-1 text-xs text-mute">The Monolith</span>
           </li>
-          <li class="rounded-2xl border border-line bg-card p-6">
+          <li class="w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-card p-6 sm:w-auto">
             <h3 class="text-[17px] font-semibold text-snow">Reports and strategy</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-mute">A Monday AI summary text and a monthly snapshot report, plus strategy calls on Pro and The Monolith.</p>
             <span class="mt-3 inline-block rounded-full border border-line px-2.5 py-1 text-xs text-mute">Every plan</span>
           </li>
         </ul>
+        <div class="mt-4 flex items-center justify-between sm:hidden" aria-hidden="true">
+          <p class="text-sm text-dim">Swipe to see all 9 <span class="text-accent">&rarr;</span></p>
+          <div id="svcDots" class="flex gap-1.5"></div>
+        </div>
         <p class="mt-6 text-sm text-dim"><a href="#plans" class="underline underline-offset-4 hover:text-snow">Compare the plans</a> to see exactly what each one includes.</p>
       </div>
     </section>
@@ -708,6 +714,30 @@
       bookObs.observe(book);
     }
   }
+  </script>
+  <script>
+    (function () {
+      var row = document.getElementById('svcRow'), dots = document.getElementById('svcDots');
+      if (!row || !dots) return;
+      var items = row.children, made = [];
+      for (var i = 0; i < items.length; i++) {
+        var d = document.createElement('span');
+        d.className = 'h-1.5 w-1.5 rounded-full bg-line transition-all';
+        dots.appendChild(d); made.push(d);
+      }
+      function mark() {
+        var best = 0, min = Infinity, left = row.getBoundingClientRect().left;
+        for (var i = 0; i < items.length; i++) {
+          var dist = Math.abs(items[i].getBoundingClientRect().left - left - 20);
+          if (dist < min) { min = dist; best = i; }
+        }
+        for (var j = 0; j < made.length; j++) {
+          made[j].className = 'h-1.5 rounded-full transition-all ' + (j === best ? 'w-4 bg-accent' : 'w-1.5 bg-line');
+        }
+      }
+      row.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+      mark();
+    })();
   </script>
 </body>
 </html>
