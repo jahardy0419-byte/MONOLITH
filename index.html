@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MONOLITH | Website fixes and AI marketing for businesses</title>
-  <meta name="claude:search" content="Landing page for MONOLITH, a studio that checks business websites for free, fixes them and runs AI marketing. Visitors read the offer, flip a before-and-after phone mockup of an example business site, see the Cornerstone and monthly plans, and book a free 15-minute call. Deep maroon gradient, frosted glass cards, sky-blue pill buttons." />
-  <meta name="description" content="Free leak check: Monolith shows you where your website loses customers, at no cost. Then we fix it on your live site and run your follow-up and AI marketing every month." />
-  <link rel="icon" type="image/svg+xml" href="assets/monolith-icon.svg" />
-  <meta name="theme-color" content="#2C0A16" />
+  <title>UMBRIS | Website fixes and AI marketing for businesses</title>
+  <meta name="claude:search" content="Landing page for UMBRIS, a studio that checks business websites for free, fixes them and runs AI marketing. Visitors read the offer, flip a before-and-after phone mockup of an example business site, see the Cornerstone and monthly plans, and book a free 15-minute call. Deep maroon gradient, frosted glass cards, sky-blue pill buttons." />
+  <meta name="description" content="Free leak check: Umbris shows you where your website loses customers, at no cost. Then we fix it on your live site and run your follow-up and AI marketing every month." />
+  <link rel="icon" type="image/svg+xml" href="assets/umbris-icon.svg" />
+  <meta name="theme-color" content="#14060C" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +46,12 @@
     #seg{background:rgba(255,235,240,.06);border-color:rgba(255,205,218,.16)}
     a.bg-snow{background:linear-gradient(100deg,#9ccbff,#c7ecff);color:#2a0a16;border-radius:999px;box-shadow:0 10px 40px -10px rgba(156,203,255,.7)}
     a.bg-snow:hover{filter:brightness(1.08)}
-    header{background:rgba(26,6,13,.62)!important}
+    header{background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+    header::before{content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s ease;background:rgb(var(--ink) / .85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+    header.scrolled::before{opacity:1}
+    #top{margin-top:-64px}
+    h1.headline{padding-bottom:.14em}
+    #top>section:first-child{padding-top:64px}
     .grid-bg{opacity:.35}
     .wm{font-family:'Sora',Inter,sans-serif;font-weight:700;letter-spacing:.32em;margin-right:-.32em}
     [fill="#09090B"]{fill:rgb(var(--ink))} [stroke="#09090B"]{stroke:rgb(var(--ink))}
@@ -122,8 +127,8 @@
   <!-- ============ 1. NAVBAR ============ -->
   <header class="sticky top-0 z-50 border-b border-line bg-ink/80 backdrop-blur-xl" style="padding-top: env(safe-area-inset-top);">
     <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8" aria-label="Primary">
-      <a href="#top" class="flex items-center" aria-label="MONOLITH home">
-        <img src="assets/monolith-wordmark.svg" alt="MONOLITH" height="20" style="height:20px;width:auto;display:block">
+      <a href="#top" class="flex items-center" aria-label="UMBRIS home">
+        <img src="assets/umbris-logo-white.svg" alt="UMBRIS" width="164" height="34" style="height:34px;width:auto;display:block">
       </a>
       <div class="hidden items-center gap-7 text-sm font-medium text-mute md:flex">
         <a href="#services" class="transition hover:text-snow">What we do</a>
@@ -151,13 +156,13 @@
         </div>
 
         <h1 class="headline mx-auto mt-7 max-w-3xl text-[2.6rem] font-extrabold sm:text-6xl md:text-7xl">
-          Experience the Monolith Way
+          Experience the Umbris Way
         </h1>
 
         <p class="mx-auto mt-4 text-lg font-semibold tracking-tight text-accent sm:text-2xl">Get the leads. Keep the leads.</p>
 
         <p class="balance mx-auto mt-6 max-w-2xl text-base leading-relaxed text-mute sm:text-lg">
-          Most website audits hand you a PDF of homework. Monolith finds where your site loses calls and leads, fixes it on your live site, then keeps your follow-up and AI marketing running every month.
+          Most website audits hand you a PDF of homework. Umbris finds where your site loses calls and leads, fixes it on your live site, then keeps your follow-up and AI marketing running every month.
         </p>
 
         <p class="mx-auto mt-6 inline-flex max-w-full items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-medium text-snow">
@@ -181,7 +186,7 @@
     <section class="border-t border-line" aria-labelledby="services">
       <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <p class="text-sm font-semibold text-accent">What we do</p>
-        <h2 id="services" class="headline mt-3 text-3xl font-bold sm:text-5xl">Everything Monolith handles for you</h2>
+        <h2 id="services" class="headline mt-3 text-3xl font-bold sm:text-5xl">Everything Umbris handles for you</h2>
         <ul id="svcRow" data-swipe="svcDots" class="svc-row -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3" aria-label="Services, swipe sideways to see all nine">
           <li class="w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-card p-6 sm:w-auto">
             <h3 class="text-[17px] font-semibold text-snow">The Cornerstone</h3>
@@ -259,10 +264,10 @@
             </ol>
           </article>
 
-          <!-- Monolith way -->
+          <!-- Umbris way -->
           <article class="relative rounded-2xl border border-accent/60 bg-card p-7 shadow-[0_0_60px_-20px_rgba(var(--ac),.35)] sm:p-9">
             <div class="flex items-center justify-between">
-              <h3 class="text-lg font-semibold text-snow">The Monolith Way</h3>
+              <h3 class="text-lg font-semibold text-snow">The Umbris Way</h3>
               <span class="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">Free leak check · fixed in 14 days</span>
             </div>
             <p class="mt-7 text-lg leading-relaxed text-snow sm:text-xl">
@@ -292,7 +297,7 @@
           <div id="seg" class="seg mt-8 max-w-md rounded-xl border border-line bg-card p-1" data-state="before" role="group" aria-label="Compare before and after">
             <span class="seg-thumb" aria-hidden="true"></span>
             <button type="button" data-target="before" aria-pressed="true" class="min-h-[44px] rounded-[10px] px-3 text-[13px] font-semibold text-mute sm:text-sm">Before: Typical Site</button>
-            <button type="button" data-target="after" aria-pressed="false" class="min-h-[44px] rounded-[10px] px-3 text-[13px] font-semibold text-mute sm:text-sm">After: Monolith Fix</button>
+            <button type="button" data-target="after" aria-pressed="false" class="min-h-[44px] rounded-[10px] px-3 text-[13px] font-semibold text-mute sm:text-sm">After: Umbris Fix</button>
           </div>
 
           <!-- Callouts -->
@@ -617,10 +622,10 @@
       <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <div class="grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
           <div>
-            <p class="text-sm font-semibold text-accent">Why Monolith</p>
+            <p class="text-sm font-semibold text-accent">Why Umbris</p>
             <h2 id="about" class="headline mt-3 text-3xl font-bold sm:text-5xl">One partner for your website, marketing and customer follow-up.</h2>
             <p class="mt-5 max-w-xl text-base leading-relaxed text-mute sm:text-lg">
-              Modern tools, real results, and a business built to lead its industry. Monolith, be the one.
+              Modern tools, real results, and a business built to lead its industry. Umbris, be the one.
             </p>
           </div>
           <ul class="space-y-3 text-[15px] leading-relaxed text-mute">
@@ -677,8 +682,8 @@
   <footer class="border-t border-line pb-28 md:pb-0">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-10 text-sm text-dim sm:flex-row sm:px-8">
       <div class="flex items-center gap-2">
-        <img src="assets/monolith-icon.svg" alt="" aria-hidden="true" style="height:18px;width:auto">
-        <span>© 2026 MONOLITH <span class="text-dim">· Get the leads. Keep the leads.</span></span>
+        <img src="assets/umbris-swirl-white.svg" alt="" aria-hidden="true" style="height:18px;width:auto">
+        <span>© 2026 UMBRIS <span class="text-dim">· Get the leads. Keep the leads.</span></span>
       </div>
       <a href="mailto:holdings.monolith@gmail.com" class="hover:text-snow">holdings.monolith@gmail.com</a>
     </div>
@@ -691,6 +696,12 @@
 
   <script>
   {
+    // Header: clear at the top, soft fade once content scrolls under it
+    const head = document.querySelector('header');
+    const onScroll = () => head.classList.toggle('scrolled', scrollY > 12);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
     // Before / After toggle
     const seg = document.getElementById('seg');
     const wrap = document.getElementById('showcaseWrap');
