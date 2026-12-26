@@ -6,6 +6,16 @@
   <title>UMBRIS | Website fixes and AI marketing for businesses</title>
   <meta name="claude:search" content="Landing page for UMBRIS, a studio that checks business websites for free, fixes them and runs AI marketing. Visitors read the offer, flip a before-and-after phone mockup of an example business site, see the Cornerstone and monthly plans, and book a free 15-minute call. Deep maroon gradient, frosted glass cards, sky-blue pill buttons." />
   <meta name="description" content="Free leak check: Umbris shows you where your website loses customers, at no cost. Then we fix it on your live site and run your follow-up and AI marketing every month." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="UMBRIS" />
+  <meta property="og:title" content="UMBRIS | Website fixes and AI marketing for businesses" />
+  <meta property="og:description" content="A free leak check shows where your website loses calls. Then we fix it on your live site within 14 days." />
+  <meta property="og:url" content="https://jahardy0419-byte.github.io/MONOLITH/" />
+  <meta property="og:image" content="https://jahardy0419-byte.github.io/MONOLITH/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="UMBRIS logo" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="assets/umbris-icon.svg" />
   <meta name="theme-color" content="#14060C" />
 
@@ -13,26 +23,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'] },
-          colors: {
-            ink: 'rgb(var(--ink) / <alpha-value>)',
-            card: 'rgb(var(--card) / <alpha-value>)',
-            line: 'rgb(var(--line) / <alpha-value>)',
-            snow: 'rgb(var(--snow) / <alpha-value>)',
-            mute: 'rgb(var(--mute) / <alpha-value>)',
-            dim: 'rgb(var(--dim) / <alpha-value>)',
-            accent: 'rgb(var(--accent) / <alpha-value>)'
-          },
-          letterSpacing: { tightest: '-0.045em' }
-        }
-      }
-    };
-  </script>
 
   <style>
 :root{--ink:20 6 12;--card:48 16 28;--line:92 40 56;--snow:255 250 251;--mute:218 192 201;--dim:166 134 146;--accent:160 205 255;--band:26 8 15;--line2:122 58 76;--ac:160,205,255;--ln:92,40,56}
@@ -120,6 +110,22 @@
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "UMBRIS",
+  "url": "https://jahardy0419-byte.github.io/MONOLITH/",
+  "logo": "https://jahardy0419-byte.github.io/MONOLITH/assets/umbris-icon.svg",
+  "image": "https://jahardy0419-byte.github.io/MONOLITH/assets/og-image.png",
+  "description": "Umbris finds where a website loses calls with a free leak check, fixes it on the live site within 14 days, and runs follow up and AI marketing every month for businesses.",
+  "founder": { "@type": "Person", "name": "Elijah Hardy" },
+  "address": { "@type": "PostalAddress", "addressRegion": "AZ", "addressCountry": "US" },
+  "areaServed": { "@type": "Country", "name": "United States" },
+  "knowsAbout": ["Website conversion", "Website speed", "Missed call text back", "Review requests", "AI receptionist"]
+}
+  </script>
 </head>
 
 <body class="font-sans">
@@ -251,7 +257,7 @@
 
         <div class="mt-12 grid gap-5 md:grid-cols-2">
           <!-- Old way -->
-          <article class="rounded-2xl border border-line bg-card/50 p-7 opacity-70 sm:p-9">
+          <article class="rounded-2xl border border-line bg-card/50 p-7 sm:p-9">
             <div class="flex items-center justify-between">
               <h3 class="text-lg font-semibold text-mute">The old way</h3>
               <span class="rounded-full border border-line px-2.5 py-1 text-xs text-dim">4 vendors · 6+ weeks</span>
@@ -436,7 +442,7 @@
               </div>
           </div>
           <p id="phoneCaption" class="mt-5 text-center text-xs text-dim">Red dashed line = the fold. The way to reach them sits below it.</p>
-          <p class="mt-1 text-center text-[11px] text-dim/70">Made-up example business.</p>
+          <p class="mt-1 text-center text-[11px] text-dim">Made-up example business.</p>
         </div>
 
       </div>
@@ -659,11 +665,21 @@
             <!-- Cal.com inline embed -->
             <div class="relative"><p id="calLoading" class="px-5 py-10 text-center text-sm text-dim">Loading open times…</p><div id="cal-inline" style="width:100%"></div></div>
             <script type="text/javascript">
-              (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-              Cal("init", "walkthrough", { origin: "https://cal.com" });
-              Cal.ns["walkthrough"]("inline", { elementOrSelector: "#cal-inline", calLink: "monolith-13aalu/15-minute-walkthrough", config: { layout: "month_view", theme: "dark" } });
-              Cal.ns["walkthrough"]("on", { action: "linkReady", callback: function () { var l = document.getElementById("calLoading"); if (l) l.remove(); } });
-              Cal.ns["walkthrough"]("ui", { theme: "dark", hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { dark: { "cal-brand": "#9ccbff" } } });
+              window.loadUmbrisCal = function () {
+                if (window.__calStarted) return; window.__calStarted = true;
+                (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+                Cal("init", "walkthrough", { origin: "https://cal.com" });
+                Cal.ns["walkthrough"]("inline", { elementOrSelector: "#cal-inline", calLink: "monolith-13aalu/15-minute-walkthrough", config: { layout: "month_view", theme: "dark" } });
+                Cal.ns["walkthrough"]("on", { action: "linkReady", callback: function () { var l = document.getElementById("calLoading"); if (l) l.remove(); } });
+                Cal.ns["walkthrough"]("ui", { theme: "dark", hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { dark: { "cal-brand": "#9ccbff" } } });
+              };
+              (function () {
+                var go = window.loadUmbrisCal, book = document.getElementById("book");
+                document.querySelectorAll('a[href="#book"]').forEach(function (a) { a.addEventListener("click", go); });
+                if (!("IntersectionObserver" in window) || !book) { go(); return; }
+                var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "800px 0px" });
+                io.observe(book);
+              })();
             </script>
           </div>
           <div class="border-t border-line px-5 py-3 text-center text-xs text-dim">
