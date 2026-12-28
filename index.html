@@ -688,7 +688,7 @@
                 if (window.__calStarted) return; window.__calStarted = true;
                 (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
                 Cal("init", "walkthrough", { origin: "https://cal.com" });
-                Cal.ns["walkthrough"]("inline", { elementOrSelector: "#cal-inline", calLink: "monolith-13aalu/15-minute-walkthrough", config: { layout: "month_view", theme: "dark" } });
+                Cal.ns["walkthrough"]("inline", { elementOrSelector: "#cal-inline", calLink: "umbris.one/15min", config: { layout: "month_view", theme: "dark" } });
                 Cal.ns["walkthrough"]("on", { action: "linkReady", callback: function () { var l = document.getElementById("calLoading"); if (l) l.remove(); } });
                 Cal.ns["walkthrough"]("ui", { theme: "dark", hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { dark: { "cal-brand": "#9ccbff" } } });
               };
@@ -702,7 +702,7 @@
             </script>
           </div>
           <div class="border-t border-line px-5 py-3 text-center text-xs text-dim">
-            Calendar not loading? <a href="https://cal.com/monolith-13aalu/15-minute-walkthrough" target="_blank" rel="noopener" class="font-medium text-snow underline underline-offset-4">Open the booking page</a>
+            Calendar not loading? <a href="https://cal.com/umbris.one/15min" target="_blank" rel="noopener" class="font-medium text-snow underline underline-offset-4">Open the booking page</a>
           </div>
         </div>
 
