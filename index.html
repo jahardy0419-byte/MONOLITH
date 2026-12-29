@@ -102,7 +102,7 @@
 
     .callout { transition: border-color .3s ease, opacity .3s ease; }
     [data-show="before"] .lbl-after, [data-show="after"] .lbl-before { display: none; }
-    [data-show="after"] .callout { border-color: rgba(var(--ac),.45); }
+    .phone-sm { zoom: .78; box-shadow: none; }
 
     #mobileBar { transition: transform .3s ease, opacity .3s ease; }
     #mobileBar.hide { transform: translateY(120%); opacity: 0; pointer-events: none; }
@@ -140,7 +140,7 @@
       </a>
       <div class="hidden items-center gap-7 text-sm font-medium text-mute md:flex">
         <a href="#services" class="transition hover:text-snow">What we do</a>
-        <a href="#demo" class="transition hover:text-snow">See the difference</a>
+        <a href="#sprint" class="transition hover:text-snow">How it works</a>
         <a href="#plans" class="transition hover:text-snow">Pricing</a>
       </div>
       <a href="#book" class="inline-flex h-10 items-center rounded-lg bg-snow px-4 text-[13px] font-semibold text-ink transition hover:bg-white/85 sm:h-11 sm:px-5 sm:text-sm">
@@ -292,174 +292,11 @@
       </div>
     </section>
 
-    <!-- ============ 4. BEFORE & AFTER SHOWCASE ============ -->
-    <section class="border-t border-line" aria-labelledby="showcase" id="demo">
-      <div id="showcaseWrap" data-show="before" class="mx-auto grid max-w-6xl gap-8 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-16">
-
-        <div class="lg:col-start-1 lg:row-start-1">
-          <p class="text-sm font-semibold text-accent">See the difference</p>
-          <h2 id="showcase" class="headline mt-3 text-3xl font-bold sm:text-5xl">Same traffic. More calls and leads.</h2>
-          <p class="mt-5 max-w-lg text-base leading-relaxed text-mute">Flip the switch to see what our website fixes change on a business’s phone page.</p>
-
-          <!-- Toggle -->
-          <div id="seg" class="seg mt-8 max-w-md rounded-xl border border-line bg-card p-1" data-state="before" role="group" aria-label="Compare before and after">
-            <span class="seg-thumb" aria-hidden="true"></span>
-            <button type="button" data-target="before" aria-pressed="true" class="min-h-[44px] rounded-[10px] px-3 text-sm font-semibold text-mute">Before</button>
-            <button type="button" data-target="after" aria-pressed="false" class="min-h-[44px] rounded-[10px] px-3 text-sm font-semibold text-mute">After</button>
-          </div>
-        </div>
-
-        <!-- Callouts -->
-        <div class="lg:col-start-1 lg:row-start-2">
-          <p class="text-sm font-semibold text-snow">What we change</p>
-          <ul class="mt-4 grid gap-3">
-            <li class="callout flex gap-4 rounded-xl border border-line bg-card p-4">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 5h12M3 9h8M3 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              </span>
-              <div>
-                <p class="text-[15px] font-semibold">Say what you do and where</p>
-                <p class="mt-1 text-sm leading-relaxed text-mute">Replaces a vague slogan with the service and the city, so a visitor knows in three seconds they found the right company.</p>
-              </div>
-            </li>
-            <li class="callout flex gap-4 rounded-xl border border-line bg-card p-4">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L1.8 6.8l5-.7L9 1.5z"/></svg>
-              </span>
-              <div>
-                <p class="text-[15px] font-semibold">Reviews where people look first</p>
-                <p class="mt-1 text-sm leading-relaxed text-mute">Moves the Google rating up beside the headline, answering “can I trust them?” before the first scroll.</p>
-              </div>
-            </li>
-            <li class="callout flex gap-4 rounded-xl border border-line bg-card p-4">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="11" width="14" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M9 2v6m-3-3 3 3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <div>
-                <p class="text-[15px] font-semibold">Call and booking buttons in thumb reach</p>
-                <p class="mt-1 text-sm leading-relaxed text-mute">A tap-to-call button and a book-online button in the first screen, plus a sticky bar, so nobody has to hunt for your number.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Phone -->
-        <div class="flex flex-col items-center rounded-2xl border border-line bg-card px-4 py-6 sm:px-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-          <p class="mb-5 text-center text-sm font-semibold text-snow"><span class="lbl-before">Before: a typical business site</span><span class="lbl-after">After: the same site with our fixes</span></p>
-          <div class="phone" role="img" aria-live="polite" id="phoneLabel" aria-label="Phone preview: before state, leaky mobile page">
-            <div class="screen">
-              <div class="notch" aria-hidden="true"></div>
-
-              <!-- BEFORE -->
-              <div class="state" id="state-before" aria-hidden="false">
-                <div class="flex items-center justify-between px-5 pb-3 pt-12 text-[11px]">
-                  <span class="text-lg leading-none">☰</span>
-                  <span class="font-serif text-[15px] italic tracking-wide">northline &amp; co.</span>
-                  <span class="w-4"></span>
-                </div>
-                <div class="mx-0 h-[230px] overflow-hidden">
-                  <svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" class="block h-full w-full" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="pbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FC4E8"/><stop offset="1" stop-color="#E3F0FA"/></linearGradient>
-                      <linearGradient id="pbgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFD9EE"/><stop offset="1" stop-color="#7FA8CC"/></linearGradient>
-                    </defs>
-                    <rect width="300" height="230" fill="url(#pbsky)"/>
-                    <rect x="0" y="200" width="300" height="30" fill="#C9CED6"/>
-                    <rect x="30" y="70" width="70" height="130" fill="#D9DDE3"/>
-                    <rect x="200" y="56" width="74" height="144" fill="#CDD2DA"/>
-                    <g fill="#AEB8C6"><rect x="40" y="82" width="14" height="14"/><rect x="62" y="82" width="14" height="14"/><rect x="40" y="106" width="14" height="14"/><rect x="62" y="106" width="14" height="14"/><rect x="212" y="70" width="14" height="14"/><rect x="236" y="70" width="14" height="14"/><rect x="212" y="94" width="14" height="14"/><rect x="236" y="94" width="14" height="14"/></g>
-                    <rect x="88" y="96" width="124" height="104" fill="#F2F1EE"/>
-                    <rect x="88" y="96" width="124" height="16" fill="#3E4652"/>
-                    <path d="M84 112 H216 L208 128 H92 Z" fill="#5B6573"/>
-                    <rect x="98" y="134" width="46" height="58" fill="url(#pbgl)" stroke="#FFFFFF" stroke-width="2"/>
-                    <rect x="156" y="134" width="46" height="66" fill="url(#pbgl)" stroke="#FFFFFF" stroke-width="2"/>
-                    <circle cx="196" cy="168" r="1.8" fill="#3E4652"/>
-                    <g fill="#6E9A62"><rect x="12" y="170" width="10" height="30" rx="5"/><rect x="278" y="168" width="10" height="32" rx="5"/></g>
-                  </svg>
-                </div>
-                <div class="px-5 py-6 text-center">
-                  <p class="font-serif text-[22px] italic leading-tight text-stone-700">Quality. Integrity. Excellence. Since 2004.</p>
-                  <p class="mt-3 text-[12px] leading-relaxed text-stone-500">We believe in doing things the right way, with honest work and a commitment to every client we serve.</p>
-                </div>
-                <div class="px-5 pb-4 text-center text-[11px] uppercase tracking-[0.2em] text-stone-400">Learn more ↓</div>
-                <div class="relative">
-                  <div class="fold-line" style="top:-6px"></div>
-                </div>
-                <div class="px-5 pb-6 pt-6">
-                  <div class="h-28 rounded bg-stone-100"></div>
-                  <button type="button" tabindex="-1" class="mt-5 w-full rounded border border-stone-300 py-3 text-[11px] uppercase tracking-[0.2em] text-stone-500">Contact us</button>
-                </div>
-                <div class="border-t border-stone-200 px-5 py-6">
-                  <p class="text-[10px] uppercase tracking-[0.2em] text-stone-400">Testimonials</p>
-                  <p class="mt-2 text-[12px] text-stone-500">★★★★★ "Great team, really helpful."</p>
-                </div>
-              </div>
-
-              <!-- AFTER -->
-              <div class="state" id="state-after" aria-hidden="true">
-                <div class="flex items-center justify-between px-5 pb-3 pt-12 text-[11px]">
-                  <span class="text-lg leading-none">☰</span>
-                  <span class="text-[14px] font-extrabold tracking-tight">Northline &amp; Co.</span>
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.2 2.5 3.4 3.3c-.6.3-.9 1-.7 1.6 1.3 3.9 4.4 7 8.3 8.3.6.2 1.3-.1 1.6-.7l.8-1.8-2.6-1.6-1.3 1.1a8 8 0 0 1-3.8-3.8l1.1-1.3L5.2 2.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-                </div>
-                <div class="px-5">
-                  <div class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200">
-                    <span class="text-amber-500">★★★★★</span> 4.9 · 212 Google reviews
-                  </div>
-                  <p class="mt-3 text-[23px] font-extrabold leading-[1.08] tracking-tight text-zinc-900">Expert help for your home or business in Phoenix. Book a free consult today.</p>
-                  <p class="mt-2 text-[12.5px] leading-snug text-zinc-600">Trusted by 1,200+ clients. Most requests handled the same week.</p>
-                </div>
-                <div class="mx-5 mt-4 h-[110px] overflow-hidden rounded-xl">
-                  <svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" class="block h-full w-full" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="pasky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FC4E8"/><stop offset="1" stop-color="#E3F0FA"/></linearGradient>
-                      <linearGradient id="pagl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFD9EE"/><stop offset="1" stop-color="#7FA8CC"/></linearGradient>
-                    </defs>
-                    <rect width="300" height="230" fill="url(#pasky)"/>
-                    <rect x="0" y="200" width="300" height="30" fill="#C9CED6"/>
-                    <rect x="30" y="70" width="70" height="130" fill="#D9DDE3"/>
-                    <rect x="200" y="56" width="74" height="144" fill="#CDD2DA"/>
-                    <g fill="#AEB8C6"><rect x="40" y="82" width="14" height="14"/><rect x="62" y="82" width="14" height="14"/><rect x="40" y="106" width="14" height="14"/><rect x="62" y="106" width="14" height="14"/><rect x="212" y="70" width="14" height="14"/><rect x="236" y="70" width="14" height="14"/><rect x="212" y="94" width="14" height="14"/><rect x="236" y="94" width="14" height="14"/></g>
-                    <rect x="88" y="96" width="124" height="104" fill="#F2F1EE"/>
-                    <rect x="88" y="96" width="124" height="16" fill="#3E4652"/>
-                    <path d="M84 112 H216 L208 128 H92 Z" fill="#5B6573"/>
-                    <rect x="98" y="134" width="46" height="58" fill="url(#pagl)" stroke="#FFFFFF" stroke-width="2"/>
-                    <rect x="156" y="134" width="46" height="66" fill="url(#pagl)" stroke="#FFFFFF" stroke-width="2"/>
-                    <circle cx="196" cy="168" r="1.8" fill="#3E4652"/>
-                    <g fill="#6E9A62"><rect x="12" y="170" width="10" height="30" rx="5"/><rect x="278" y="168" width="10" height="32" rx="5"/></g>
-                  </svg>
-                </div>
-                <div class="grid grid-cols-2 gap-2 px-5 pt-4">
-                  <button type="button" tabindex="-1" class="rounded-xl bg-zinc-900 py-3.5 text-[12.5px] font-bold text-white">Book online</button>
-                  <button type="button" tabindex="-1" class="rounded-xl border border-zinc-300 py-3.5 text-[12.5px] font-bold text-zinc-900">Tap to call</button>
-                </div>
-                <p class="mt-2 px-5 text-center text-[10.5px] text-zinc-500">Same-week appointments · Free first consult</p>
-                <div class="px-5 pb-24 pt-5">
-                  <p class="text-[12px] text-zinc-600">"They called back in ten minutes and had everything sorted the same day." (Google review)</p>
-                </div>
-                <!-- sticky bar -->
-                <div class="sticky bottom-0 left-0 right-0 flex items-center justify-between gap-2 border-t border-zinc-200 bg-white/95 px-4 py-3 backdrop-blur">
-                  <div class="leading-tight">
-                    <p class="text-[11px] font-bold text-zinc-900">Free first consult</p>
-                    <p class="text-[10px] text-zinc-500">Reply within 24 hours</p>
-                  </div>
-                  <span class="rounded-lg bg-emerald-600 px-3.5 py-2 text-[11.5px] font-bold text-white">Call now</span>
-                </div>
-              </div>
-          </div>
-          </div>
-          <p id="phoneCaption" class="mt-5 max-w-[300px] text-center text-[13px] leading-relaxed text-mute">The red dashed line marks the bottom of the first screen. The contact button sits below it.</p>
-          <p class="mt-2 text-center text-[12px] text-dim">Made-up example business.</p>
-        </div>
-
-      </div>
-    </section>
-
     <!-- ============ 5. HOW IT WORKS ============ -->
     <section class="border-t border-line" aria-labelledby="sprint">
       <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <p class="text-sm font-semibold text-accent">How it works</p>
-        <h2 id="sprint" class="headline mt-3 text-3xl font-bold sm:text-5xl">From first call to fixes on your site</h2>
+        <h2 id="sprint" class="headline mt-3 text-3xl font-bold sm:text-5xl">From your first call to everything running</h2>
         <ol class="mt-12 grid gap-4 md:grid-cols-2">
             <li class="rounded-2xl border border-line bg-card p-6 sm:p-7">
               <span class="rounded-md bg-snow px-2 py-1 text-xs font-semibold text-ink">Step 01</span>
@@ -665,6 +502,169 @@
             <li class="flex gap-3 rounded-xl border border-line bg-card p-4"><svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#10B981" fill-opacity=".15"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="font-semibold text-snow">Founding offer:</span> our first 5 clients keep today’s monthly price for 6 months.</span></li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ 5c2. ONE EXAMPLE ============ -->
+    <section class="border-t border-line" aria-labelledby="showcase" id="demo">
+      <div id="showcaseWrap" data-show="before" class="mx-auto grid max-w-5xl gap-6 px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12">
+
+        <div class="lg:col-start-1 lg:row-start-1">
+          <p class="text-sm font-semibold text-accent">One example</p>
+          <h2 id="showcase" class="headline mt-3 text-2xl font-bold sm:text-3xl">What a website fix looks like</h2>
+          <p class="mt-3 max-w-lg text-[15px] leading-relaxed text-mute">Website fixes are one part of every plan. Flip the switch to see what we change on a made up business’s phone page.</p>
+
+          <!-- Toggle -->
+          <div id="seg" class="seg mt-6 max-w-xs rounded-xl border border-line bg-card p-1" data-state="before" role="group" aria-label="Compare before and after">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button type="button" data-target="before" aria-pressed="true" class="min-h-[44px] rounded-[10px] px-3 text-sm font-semibold text-mute">Before</button>
+            <button type="button" data-target="after" aria-pressed="false" class="min-h-[44px] rounded-[10px] px-3 text-sm font-semibold text-mute">After</button>
+          </div>
+        </div>
+
+        <!-- Callouts -->
+        <div class="lg:col-start-1 lg:row-start-2">
+          <p class="text-sm font-semibold text-snow">What we change</p>
+          <ul class="mt-3 grid gap-2">
+            <li class="demo-item flex gap-3 rounded-xl border border-line p-3">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 5h12M3 9h8M3 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <p class="text-sm font-semibold">Say what you do and where</p>
+                <p class="mt-1 text-[13px] leading-relaxed text-mute">Replaces a vague slogan with the service and the city, so a visitor knows in three seconds they found the right company.</p>
+              </div>
+            </li>
+            <li class="demo-item flex gap-3 rounded-xl border border-line p-3">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L1.8 6.8l5-.7L9 1.5z"/></svg>
+              </span>
+              <div>
+                <p class="text-sm font-semibold">Reviews where people look first</p>
+                <p class="mt-1 text-[13px] leading-relaxed text-mute">Moves the Google rating up beside the headline, answering “can I trust them?” before the first scroll.</p>
+              </div>
+            </li>
+            <li class="demo-item flex gap-3 rounded-xl border border-line p-3">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="11" width="14" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M9 2v6m-3-3 3 3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <p class="text-sm font-semibold">Call and booking buttons in thumb reach</p>
+                <p class="mt-1 text-[13px] leading-relaxed text-mute">A tap-to-call button and a book-online button in the first screen, plus a sticky bar, so nobody has to hunt for your number.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Phone -->
+        <div class="flex flex-col items-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <p class="mb-3 text-center text-sm font-semibold text-snow"><span class="lbl-before">Before: a typical business site</span><span class="lbl-after">After: the same site with our fixes</span></p>
+          <div class="phone phone-sm" role="img" aria-live="polite" id="phoneLabel" aria-label="Phone preview: before state, leaky mobile page">
+            <div class="screen">
+              <div class="notch" aria-hidden="true"></div>
+
+              <!-- BEFORE -->
+              <div class="state" id="state-before" aria-hidden="false">
+                <div class="flex items-center justify-between px-5 pb-3 pt-12 text-[11px]">
+                  <span class="text-lg leading-none">☰</span>
+                  <span class="font-serif text-[15px] italic tracking-wide">northline &amp; co.</span>
+                  <span class="w-4"></span>
+                </div>
+                <div class="mx-0 h-[230px] overflow-hidden">
+                  <svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" class="block h-full w-full" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="pbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FC4E8"/><stop offset="1" stop-color="#E3F0FA"/></linearGradient>
+                      <linearGradient id="pbgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFD9EE"/><stop offset="1" stop-color="#7FA8CC"/></linearGradient>
+                    </defs>
+                    <rect width="300" height="230" fill="url(#pbsky)"/>
+                    <rect x="0" y="200" width="300" height="30" fill="#C9CED6"/>
+                    <rect x="30" y="70" width="70" height="130" fill="#D9DDE3"/>
+                    <rect x="200" y="56" width="74" height="144" fill="#CDD2DA"/>
+                    <g fill="#AEB8C6"><rect x="40" y="82" width="14" height="14"/><rect x="62" y="82" width="14" height="14"/><rect x="40" y="106" width="14" height="14"/><rect x="62" y="106" width="14" height="14"/><rect x="212" y="70" width="14" height="14"/><rect x="236" y="70" width="14" height="14"/><rect x="212" y="94" width="14" height="14"/><rect x="236" y="94" width="14" height="14"/></g>
+                    <rect x="88" y="96" width="124" height="104" fill="#F2F1EE"/>
+                    <rect x="88" y="96" width="124" height="16" fill="#3E4652"/>
+                    <path d="M84 112 H216 L208 128 H92 Z" fill="#5B6573"/>
+                    <rect x="98" y="134" width="46" height="58" fill="url(#pbgl)" stroke="#FFFFFF" stroke-width="2"/>
+                    <rect x="156" y="134" width="46" height="66" fill="url(#pbgl)" stroke="#FFFFFF" stroke-width="2"/>
+                    <circle cx="196" cy="168" r="1.8" fill="#3E4652"/>
+                    <g fill="#6E9A62"><rect x="12" y="170" width="10" height="30" rx="5"/><rect x="278" y="168" width="10" height="32" rx="5"/></g>
+                  </svg>
+                </div>
+                <div class="px-5 py-6 text-center">
+                  <p class="font-serif text-[22px] italic leading-tight text-stone-700">Quality. Integrity. Excellence. Since 2004.</p>
+                  <p class="mt-3 text-[12px] leading-relaxed text-stone-500">We believe in doing things the right way, with honest work and a commitment to every client we serve.</p>
+                </div>
+                <div class="px-5 pb-4 text-center text-[11px] uppercase tracking-[0.2em] text-stone-400">Learn more ↓</div>
+                <div class="relative">
+                  <div class="fold-line" style="top:-6px"></div>
+                </div>
+                <div class="px-5 pb-6 pt-6">
+                  <div class="h-28 rounded bg-stone-100"></div>
+                  <button type="button" tabindex="-1" class="mt-5 w-full rounded border border-stone-300 py-3 text-[11px] uppercase tracking-[0.2em] text-stone-500">Contact us</button>
+                </div>
+                <div class="border-t border-stone-200 px-5 py-6">
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-stone-400">Testimonials</p>
+                  <p class="mt-2 text-[12px] text-stone-500">★★★★★ "Great team, really helpful."</p>
+                </div>
+              </div>
+
+              <!-- AFTER -->
+              <div class="state" id="state-after" aria-hidden="true">
+                <div class="flex items-center justify-between px-5 pb-3 pt-12 text-[11px]">
+                  <span class="text-lg leading-none">☰</span>
+                  <span class="text-[14px] font-extrabold tracking-tight">Northline &amp; Co.</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.2 2.5 3.4 3.3c-.6.3-.9 1-.7 1.6 1.3 3.9 4.4 7 8.3 8.3.6.2 1.3-.1 1.6-.7l.8-1.8-2.6-1.6-1.3 1.1a8 8 0 0 1-3.8-3.8l1.1-1.3L5.2 2.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="px-5">
+                  <div class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200">
+                    <span class="text-amber-500">★★★★★</span> 4.9 · 212 Google reviews
+                  </div>
+                  <p class="mt-3 text-[23px] font-extrabold leading-[1.08] tracking-tight text-zinc-900">Expert help for your home or business in Phoenix. Book a free consult today.</p>
+                  <p class="mt-2 text-[12.5px] leading-snug text-zinc-600">Trusted by 1,200+ clients. Most requests handled the same week.</p>
+                </div>
+                <div class="mx-5 mt-4 h-[110px] overflow-hidden rounded-xl">
+                  <svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" class="block h-full w-full" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="pasky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FC4E8"/><stop offset="1" stop-color="#E3F0FA"/></linearGradient>
+                      <linearGradient id="pagl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFD9EE"/><stop offset="1" stop-color="#7FA8CC"/></linearGradient>
+                    </defs>
+                    <rect width="300" height="230" fill="url(#pasky)"/>
+                    <rect x="0" y="200" width="300" height="30" fill="#C9CED6"/>
+                    <rect x="30" y="70" width="70" height="130" fill="#D9DDE3"/>
+                    <rect x="200" y="56" width="74" height="144" fill="#CDD2DA"/>
+                    <g fill="#AEB8C6"><rect x="40" y="82" width="14" height="14"/><rect x="62" y="82" width="14" height="14"/><rect x="40" y="106" width="14" height="14"/><rect x="62" y="106" width="14" height="14"/><rect x="212" y="70" width="14" height="14"/><rect x="236" y="70" width="14" height="14"/><rect x="212" y="94" width="14" height="14"/><rect x="236" y="94" width="14" height="14"/></g>
+                    <rect x="88" y="96" width="124" height="104" fill="#F2F1EE"/>
+                    <rect x="88" y="96" width="124" height="16" fill="#3E4652"/>
+                    <path d="M84 112 H216 L208 128 H92 Z" fill="#5B6573"/>
+                    <rect x="98" y="134" width="46" height="58" fill="url(#pagl)" stroke="#FFFFFF" stroke-width="2"/>
+                    <rect x="156" y="134" width="46" height="66" fill="url(#pagl)" stroke="#FFFFFF" stroke-width="2"/>
+                    <circle cx="196" cy="168" r="1.8" fill="#3E4652"/>
+                    <g fill="#6E9A62"><rect x="12" y="170" width="10" height="30" rx="5"/><rect x="278" y="168" width="10" height="32" rx="5"/></g>
+                  </svg>
+                </div>
+                <div class="grid grid-cols-2 gap-2 px-5 pt-4">
+                  <button type="button" tabindex="-1" class="rounded-xl bg-zinc-900 py-3.5 text-[12.5px] font-bold text-white">Book online</button>
+                  <button type="button" tabindex="-1" class="rounded-xl border border-zinc-300 py-3.5 text-[12.5px] font-bold text-zinc-900">Tap to call</button>
+                </div>
+                <p class="mt-2 px-5 text-center text-[10.5px] text-zinc-500">Same-week appointments · Free first consult</p>
+                <div class="px-5 pb-24 pt-5">
+                  <p class="text-[12px] text-zinc-600">"They called back in ten minutes and had everything sorted the same day." (Google review)</p>
+                </div>
+                <!-- sticky bar -->
+                <div class="sticky bottom-0 left-0 right-0 flex items-center justify-between gap-2 border-t border-zinc-200 bg-white/95 px-4 py-3 backdrop-blur">
+                  <div class="leading-tight">
+                    <p class="text-[11px] font-bold text-zinc-900">Free first consult</p>
+                    <p class="text-[10px] text-zinc-500">Reply within 24 hours</p>
+                  </div>
+                  <span class="rounded-lg bg-emerald-600 px-3.5 py-2 text-[11.5px] font-bold text-white">Call now</span>
+                </div>
+              </div>
+          </div>
+          </div>
+          <p id="phoneCaption" class="mt-5 max-w-[300px] text-center text-[13px] leading-relaxed text-mute">The red dashed line marks the bottom of the first screen. The contact button sits below it.</p>
+          <p class="mt-2 text-center text-[12px] text-dim">Made-up example business.</p>
+        </div>
+
       </div>
     </section>
 
